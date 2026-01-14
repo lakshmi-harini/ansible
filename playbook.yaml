@@ -1,0 +1,14 @@
+---
+- hosts: all
+  become: true
+  tasks:
+    - apt:
+        name: openjdk-17-jdk
+        state: present
+        update_cache: yes
+
+- hosts: prod
+  become: true
+  tasks:
+    - name: Reboot the server
+      reboot:
